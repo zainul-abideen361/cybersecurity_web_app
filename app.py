@@ -1180,16 +1180,18 @@ def audit_tls_pqc_readiness(hostname: str, port: int = 443) -> dict:
                             'bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 hover:opacity-95'
                         )
 
-
 # ==============================================================================
 # 5. APPLICATION ENTRYPOINT
 # ==============================================================================
+
+import os
 
 if __name__ in {'__main__', '__mp_main__'}:
     ui.run(
         title='AEGIS // Modern Cybersecurity & Zero-Trust Intel',
         dark=True,
-        port=8080,
+        host='0.0.0.0',
+        port=int(os.environ.get('PORT', 8080)),
         reload=False,
-        show=True
+        show=False
     )
